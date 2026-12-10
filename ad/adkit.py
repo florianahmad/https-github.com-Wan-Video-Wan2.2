@@ -114,19 +114,27 @@ def end_card(w, h, t, cutout, card):
 
     x = int(w * 0.53)
     a1 = seg(t, 0.12, 0.32)
-    d.text((x, int(h * 0.15)), card["sub"].upper(), font=font(int(h * 0.036), False),
+    logo_path = os.path.join(HERE, "assets", "logo.png")
+    if os.path.exists(logo_path):
+        lg = Image.open(logo_path).convert("RGBA")
+        lw = int(w * 0.24)
+        lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
+        la = lg.split()[3].point(lambda v: int(v * a1))
+        lg.putalpha(la)
+        img.paste(lg, (x - 8, int(h * 0.03)), lg)
+    d.text((x, int(h * 0.235)), card["sub"].upper(), font=font(int(h * 0.036), False),
            fill=XPS_BLUE_DARK + (int(255 * a1),))
     a2 = seg(t, 0.18, 0.40)
     hf = font(int(h * 0.088))
     words = card["headline"].split()
     line1 = " ".join(words[:2])
     line2 = " ".join(words[2:])
-    d.text((x, int(h * 0.21)), line1, font=hf, fill=NAVY + (int(255 * a2),))
-    d.text((x, int(h * 0.31)), line2, font=hf, fill=NAVY + (int(255 * a2),))
+    d.text((x, int(h * 0.29)), line1, font=hf, fill=NAVY + (int(255 * a2),))
+    d.text((x, int(h * 0.39)), line2, font=hf, fill=NAVY + (int(255 * a2),))
     bf = font(int(h * 0.036), False)
     for i, b in enumerate(card["bullets"]):
         ab = seg(t, 0.35 + i * 0.08, 0.5 + i * 0.08)
-        by = int(h * (0.48 + i * 0.075))
+        by = int(h * (0.54 + i * 0.065))
         bx = x + int((1 - ab) * 30)
         d.ellipse([bx, by + 6, bx + 22, by + 28], fill=XPS_BLUE + (int(255 * ab),))
         d.line([(bx + 6, by + 17), (bx + 10, by + 22), (bx + 17, by + 11)], fill=WHITE + (int(255 * ab),), width=3)
@@ -134,8 +142,8 @@ def end_card(w, h, t, cutout, card):
     ac = seg(t, 0.62, 0.8)
     cf = font(int(h * 0.036))
     cw = d.textlength(card["cta"], font=cf)
-    cy = int(h * 0.75)
+    cy = int(h * 0.78)
     d.rounded_rectangle([x, cy, x + cw + 56, cy + int(h * 0.09)], radius=int(h * 0.045),
-                        fill=XPS_BLUE_DARK + (int(255 * ac),))
+                        fill=(185, 20, 20, int(255 * ac)))
     d.text((x + 28, cy + int(h * 0.022)), card["cta"], font=cf, fill=WHITE + (int(255 * ac),))
     return img

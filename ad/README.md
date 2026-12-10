@@ -1,6 +1,6 @@
-# XPS Foam Board: floor-installation video ad (Wan 2.2)
+# Cosy Space XPS Foam Board: floor-installation video ad (Wan 2.2)
 
-A 6-shot, about 35-second ad showing XPS insulation board going into a floor:
+A 9-second cinematic brand intro, then a 6-shot ad (about 45 seconds in total) showing XPS insulation board going into a floor:
 hero shot of the product, laying the boards on the slab, cutting, underfloor
 heating and screed, a cutaway of the heat staying in, then the finished warm room
 and an end card.
@@ -10,6 +10,7 @@ and an end card.
 | `shots.json` | Storyboard: Wan 2.2 prompts and on-screen captions for each shot, plus the end-card copy |
 | `run_wan_ad.py` | `setup` / `generate` / `assemble`: renders each shot with Wan 2.2 TI2V-5B and cuts the final ad |
 | `preview_animatic.py` | CPU-only animatic of the same story, to approve before spending GPU time |
+| `intro.py` | Cinematic intro: snowy cold open, spotlight reveal of the board, warm bloom, Cosy Space logo reveal |
 | `adkit.py` | Shared captions, end card and brand colours |
 | `out/` | Preview animatic, end card, cross-section poster |
 
@@ -19,7 +20,7 @@ and an end card.
 cd ad
 python3 run_wan_ad.py setup                  # clone Wan 2.2, pip install, download TI2V-5B (~32 GB)
 python3 run_wan_ad.py generate --steps 25    # quick draft; leave out --steps for full 50-step quality
-python3 run_wan_ad.py assemble               # -> out/xps_floor_ad.mp4
+python3 run_wan_ad.py assemble               # -> out/xps_floor_ad.mp4 (add --no_intro to skip the intro)
 ```
 
 Shot `01_hero` is image-to-video from `assets/product.jpg`, so the real product

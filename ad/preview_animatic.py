@@ -13,13 +13,14 @@ import subprocess
 from PIL import Image, ImageDraw, ImageFilter
 
 import adkit as K
+from intro import DURATION as INTRO_DUR, Intro
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1280, 704, 24
 OUT = os.path.join(HERE, "out")
 
 # scene name -> seconds
-SCENES = [("hero", 4.0), ("install", 9.0), ("heat", 4.5), ("end", 5.0)]
+SCENES = [("intro", INTRO_DUR), ("hero", 4.0), ("install", 9.0), ("heat", 4.5), ("end", 5.0)]
 
 
 def scene_hero(t, cutout):
@@ -30,10 +31,10 @@ def scene_hero(t, cutout):
     img.alpha_composite(prod, (int(W * 0.5 - s * 0.05 - 40 * t), int(H * 0.52 - s * 0.5)))
     img = img.convert("RGB")
     d = ImageDraw.Draw(img, "RGBA")
-    a = K.seg(t, 0.1, 0.4)
-    d.text((int(W * 0.05), int(H * 0.16)), "Cold floors?", font=K.font(int(H * 0.1)), fill=K.NAVY + (int(255 * a),))
+    a = K.seg(t, 0.15, 0.4)
+    d.text((int(W * 0.05), int(H * 0.16)), "Stop the cold", font=K.font(int(H * 0.1)), fill=K.NAVY + (int(255 * a),))
     a2 = K.seg(t, 0.35, 0.65)
-    d.text((int(W * 0.05), int(H * 0.29)), "Not anymore.", font=K.font(int(H * 0.1)), fill=K.XPS_BLUE_DARK + (int(255 * a2),))
+    d.text((int(W * 0.05), int(H * 0.29)), "at the source.", font=K.font(int(H * 0.1)), fill=K.XPS_BLUE_DARK + (int(255 * a2),))
     return K.caption(img, "XPS FOAM INSULATION BOARD", K.seg(t, 0.55, 0.8))
 
 
@@ -182,7 +183,9 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     card = json.load(open(os.path.join(HERE, "shots.json")))["end_card"]
     cutout = K.product_cutout()
-    fns = {"hero": scene_hero, "install": scene_install, "heat": scene_heat,
+    intro = Intro(W, H, cutout)
+    fns = {"intro": lambda t, c: intro.frame(t * INTRO_DUR, int(t * INTRO_DUR * FPS)),
+           "hero": scene_hero, "install": scene_install, "heat": scene_heat,
            "end": lambda t, c: K.end_card(W, H, t, c, card)}
     path = os.path.join(OUT, "preview_animatic.mp4")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",

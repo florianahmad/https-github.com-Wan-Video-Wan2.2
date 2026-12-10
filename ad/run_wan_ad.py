@@ -63,6 +63,7 @@ def assemble(a):
     from PIL import Image
 
     import adkit as K
+    from intro import DURATION as INTRO_DUR, Intro
 
     fps = CFG["fps"]
     out_path = os.path.join(HERE, "out", "xps_floor_ad.mp4")
@@ -89,6 +90,11 @@ def assemble(a):
                            "yuv420p", "-crf", "17", "-movflags", "+faststart", out_path], stdin=subprocess.PIPE)
     fade = int(0.4 * fps)
     prev = None
+    if not a.no_intro:  # cinematic Cosy Space brand intro
+        intro = Intro(W, H, cutout)
+        for i in range(int(INTRO_DUR * fps)):
+            prev = intro.frame(i / fps, i)
+            ff.stdin.write(prev.tobytes())
     for shot, path in clips:
         frames = list(frames_of(path))
         n = len(frames)
@@ -121,7 +127,9 @@ def main():
     g.add_argument("--force", action="store_true")
     g.add_argument("--big_gpu", action="store_true", help="80 GB GPU: no offloading")
     g.set_defaults(fn=generate)
-    sub.add_parser("assemble").set_defaults(fn=assemble)
+    s = sub.add_parser("assemble")
+    s.add_argument("--no_intro", action="store_true", help="skip the brand intro")
+    s.set_defaults(fn=assemble)
     a = ap.parse_args()
     a.fn(a)
 

@@ -1,5 +1,5 @@
 {
-  "title": "XPS Foam Board: Warm Floors Start Here",
+  "title": "Cosy Space XPS Foam Board: Warm Floors Start Here",
   "model": "ti2v-5B",
   "size": "1280*704",
   "frame_num": 121,
@@ -11,7 +11,7 @@
       "mode": "i2v",
       "image": "assets/product.jpg",
       "caption": "XPS FOAM INSULATION BOARD",
-      "prompt": "Commercial product shot. A neat stack of light-blue extruded polystyrene (XPS) foam insulation boards rests on a clean white studio surface. The camera slowly orbits and pushes in on the stack, revealing the smooth closed-cell surface and crisp, even edges of each board. Soft diffused studio lighting with a gentle highlight sweeping across the top board, subtle reflections, shallow depth of field, premium advertising look, 4K detail."
+      "prompt": "Cinematic product reveal, anamorphic 2.39:1 look. A stack of light-blue extruded polystyrene (XPS) foam insulation boards stands on a dark glossy floor in a pitch-black studio. A single warm spotlight switches on from above; a soft volumetric light beam with floating dust motes falls onto the boards. The camera slowly dollies in and slightly orbits while a bright specular highlight sweeps across the smooth closed-cell top surface and crisp edges. Subtle reflection on the floor, deep shadows, warm amber rim light, shallow depth of field, film grain, high-end commercial cinematography, 4K detail."
     },
     {
       "id": "02_lay",
@@ -48,7 +48,17 @@
     "image": "assets/product.jpg",
     "headline": "Warm Floors Start Here.",
     "sub": "XPS Foam Insulation Board",
-    "bullets": ["High compressive strength", "Moisture resistant", "Lightweight & easy to cut"],
+    "bullets": [
+      "High compressive strength",
+      "Moisture resistant",
+      "Lightweight & easy to cut"
+    ],
     "cta": "Ask for it at your building supplier"
+  },
+  "brand": {
+    "name": "Cosy Space",
+    "logo": "assets/logo.png",
+    "red": "#B91414",
+    "grey": "#404040"
   }
 }
