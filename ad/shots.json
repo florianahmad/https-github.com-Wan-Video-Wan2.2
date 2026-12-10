@@ -1,0 +1,54 @@
+{
+  "title": "XPS Foam Board: Warm Floors Start Here",
+  "model": "ti2v-5B",
+  "size": "1280*704",
+  "frame_num": 121,
+  "fps": 24,
+  "negative_note": "Wan 2.2 uses its built-in negative prompt (wan/configs/shared_config.py).",
+  "shots": [
+    {
+      "id": "01_hero",
+      "mode": "i2v",
+      "image": "assets/product.jpg",
+      "caption": "XPS FOAM INSULATION BOARD",
+      "prompt": "Commercial product shot. A neat stack of light-blue extruded polystyrene (XPS) foam insulation boards rests on a clean white studio surface. The camera slowly orbits and pushes in on the stack, revealing the smooth closed-cell surface and crisp, even edges of each board. Soft diffused studio lighting with a gentle highlight sweeping across the top board, subtle reflections, shallow depth of field, premium advertising look, 4K detail."
+    },
+    {
+      "id": "02_lay",
+      "mode": "t2v",
+      "caption": "LAYS FAST ON ANY SUBFLOOR",
+      "prompt": "Interior of a bright home under renovation, bare grey concrete floor slab. A construction worker in work gloves and knee pads kneels and places large light-blue XPS foam insulation boards onto the concrete, pressing them tightly edge to edge in a staggered pattern. Each board fits snugly with no gaps. Camera at low angle, slow dolly forward across the growing blue surface. Natural daylight from large windows, realistic, documentary commercial style."
+    },
+    {
+      "id": "03_cut",
+      "mode": "t2v",
+      "caption": "CUTS CLEAN. NO DUST, NO FUSS.",
+      "prompt": "Close-up shot of gloved hands using a sharp utility knife and a metal straightedge to cut a light-blue XPS foam insulation board on a concrete floor. The blade slides smoothly, producing a perfectly straight clean edge with no crumbling. The worker snaps the board along the cut and fits the piece neatly against a wall. Macro detail of the dense closed-cell foam, warm natural light, shallow depth of field."
+    },
+    {
+      "id": "04_heat",
+      "mode": "t2v",
+      "caption": "PERFECT BASE FOR UNDERFLOOR HEATING",
+      "prompt": "Top-down view of a floor covered in light-blue XPS foam insulation boards. Red underfloor heating pipes are laid in neat parallel serpentine loops on top of the boards and clipped in place. Then smooth grey cement screed is poured and spread evenly over the pipes with a trowel. Slow overhead camera glide, clean construction site, realistic lighting, high detail."
+    },
+    {
+      "id": "05_cutaway",
+      "mode": "t2v",
+      "caption": "LOCKS IN HEAT. BLOCKS COLD AND DAMP.",
+      "prompt": "Cinematic cross-section cutaway of a modern floor: grey concrete slab at the bottom, a thick layer of light-blue XPS foam insulation board above it, red heating pipes in cement screed, and warm oak floorboards on top. Glowing orange heat waves rise upward from the pipes into the room while blue cold air below the slab is blocked by the blue insulation layer. Slow lateral camera move, clean 3D architectural visualization style, soft studio lighting."
+    },
+    {
+      "id": "06_living",
+      "mode": "t2v",
+      "caption": "WARM FLOORS. LOWER ENERGY BILLS.",
+      "prompt": "Cozy modern living room on a snowy winter evening, snow falling outside the large window. A young family walks barefoot across a warm light-oak wooden floor; a child sits on the floor playing with blocks while a dog stretches out comfortably. Warm golden interior lighting, smiles, slow cinematic camera glide at floor level, feeling of comfort and warmth, high-end lifestyle commercial."
+    }
+  ],
+  "end_card": {
+    "image": "assets/product.jpg",
+    "headline": "Warm Floors Start Here.",
+    "sub": "XPS Foam Insulation Board",
+    "bullets": ["High compressive strength", "Moisture resistant", "Lightweight & easy to cut"],
+    "cta": "Ask for it at your building supplier"
+  }
+}
