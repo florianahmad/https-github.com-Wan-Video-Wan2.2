@@ -26,3 +26,17 @@ python3 run_wan_ad.py assemble               # -> out/xps_floor_ad.mp4 (add --no
 Shot `01_hero` is image-to-video from `assets/product.jpg`, so the real product
 appears. The other shots are text-to-video. To regenerate one shot, run
 `generate --only 03_cut --seed 7 --force`. To change wording, edit `shots.json`.
+
+## Finished files (`final/`)
+
+`python3 finalize.py` adds a synthesised soundtrack (made in code, no licensed music) and exports:
+
+| File | Use |
+|---|---|
+| `CosySpace_XPS_Ad_16x9_1080p.mp4` | YouTube, website, TV screens |
+| `CosySpace_XPS_Ad_9x16.mp4` | Instagram Reels, TikTok, Stories |
+| `CosySpace_XPS_Ad_1x1.mp4` | Feed posts |
+| `CosySpace_XPS_Ad_soundtrack.wav` | The music on its own |
+
+These are cut from the motion-graphics version. Once you have the Wan 2.2 cut,
+run `python3 finalize.py out/xps_floor_ad.mp4` to finish it the same way.
